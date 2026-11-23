@@ -1,16 +1,8 @@
-import { Montserrat } from 'next/font/google'
 import "./globals.css";
 import Script from "next/script";
 import { getDictionary } from "lib/i18n/getDictionary";
 import siteSettings, { getOrganizationSchema } from "lib/siteSettings";
 import RootLayoutClient from "./layout-client";
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  display: 'swap',
-  variable: '--font-montserrat',
-});
 
 export async function generateMetadata() {
   const lang = 'es';
@@ -133,6 +125,12 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         {/* Google Tag Manager */}
         <Script id="inline-script-1" strategy="afterInteractive" dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -252,7 +250,7 @@ export default async function RootLayout({ children }) {
         />
         {/* End Meta Pixel Code */}
       </head>
-      <body className={`${montserrat.className} font-medium`}>
+      <body className="font-sans font-medium" style={{ fontFamily: "'Montserrat', sans-serif" }}>
         {/* Meta Pixel (noscript) */}
         <noscript>
           <img
