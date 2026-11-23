@@ -7,7 +7,9 @@ export default function robots() {
         userAgent: [
           'Googlebot',
           'Bingbot',
+          'GPTBot',
           'OAI-SearchBot',
+          'Google-Extended',
           'PerplexityBot',
           'ClaudeBot',
           'Applebot',

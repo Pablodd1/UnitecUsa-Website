@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import siteSettings from "./siteSettings";
+import seoOverrides from "../static_data/seo_overrides.json";
 
 const BASE_URL = siteSettings.base_url || "https://unitecusadesign.com";
 const BRAND = siteSettings.brand_name || "UNITEC USA Design";
@@ -25,8 +26,12 @@ export async function buildPageMetadata({
   path = "/",
   title_es,
   title_en,
+  titleEs,
+  titleEn,
   description_es,
   description_en,
+  descriptionEs,
+  descriptionEn,
   image = "/og-image.jpg",
   noindex = false,
 }) {
@@ -35,14 +40,20 @@ export async function buildPageMetadata({
 
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   const normalizedPath = cleanPath === "/" ? "/" : `${cleanPath.replace(/\/+$/, "")}/`;
+  const override = seoOverrides?.[normalizedPath] || seoOverrides?.[cleanPath] || {};
+
+  const resolvedTitleEs = override.title_es || title_es || titleEs;
+  const resolvedTitleEn = override.title_en || title_en || titleEn;
+  const resolvedDescEs = override.description_es || description_es || descriptionEs;
+  const resolvedDescEn = override.description_en || description_en || descriptionEn;
 
   // Strip any accidental trailing "| Unitec..." from page title so brand name appears only once
-  const rawTitle = isEn ? (title_en || title_es) : (title_es || title_en);
+  const rawTitle = isEn ? (resolvedTitleEn || resolvedTitleEs) : (resolvedTitleEs || resolvedTitleEn);
   const pageTitle = String(rawTitle || "")
     .replace(/\s*\|\s*(?:UNITEC\s*USA\s*Design|Unitec\s*USA\s*Design|Unitec\s*USA|UNITEC)\s*$/i, "")
     .trim();
 
-  const description = isEn ? (description_en || description_es) : (description_es || description_en);
+  const description = isEn ? (resolvedDescEn || resolvedDescEs) : (resolvedDescEs || resolvedDescEn);
   const canonicalUrl = isEn
     ? `${BASE_URL}/en${normalizedPath === "/" ? "/" : normalizedPath}`
     : `${BASE_URL}${normalizedPath}`;
