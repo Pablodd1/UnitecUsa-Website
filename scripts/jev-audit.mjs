@@ -27,7 +27,7 @@ for (const envFile of ['.env.local', '.env']) {
 const BASE_URL = process.env.BASE_URL || 'https://unitecusadesign.com';
 const TYPESAFE_API_KEY = process.env.TYPESAFE_API_KEY;
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'lidermercadeo@espaciosimportados.com.co';
+const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'lidermarketingonline@espaciosimportados.com.co';
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
 
 const ROUTES = [

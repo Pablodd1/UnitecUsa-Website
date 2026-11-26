@@ -25,6 +25,23 @@ export function getMailtoUrl() {
   return `mailto:${siteSettingsData.public_email}`;
 }
 
+export function getVenezuelaTelUrl() {
+  const phone = siteSettingsData.venezuela_contact?.phone || "";
+  const digits = phone.replace(/[^\d+]/g, "");
+  return `tel:${digits}`;
+}
+
+export function getVenezuelaWhatsAppUrl(customMessage = "") {
+  const wa = siteSettingsData.venezuela_contact?.whatsapp || "";
+  const base = `https://wa.me/${wa}`;
+  if (!customMessage) return base;
+  return `${base}?text=${encodeURIComponent(customMessage)}`;
+}
+
+export function getVenezuelaMailtoUrl() {
+  return `mailto:${siteSettingsData.venezuela_contact?.email || ""}`;
+}
+
 export function interpolateSiteSettings(text) {
   if (typeof text !== "string") return text;
   return text
@@ -94,12 +111,26 @@ export function getOrganizationSchema() {
     contactPoint: [
       {
         "@type": "ContactPoint",
+        name: "Unitec Colombia & International",
         telephone: primary_phone,
         email: public_email || undefined,
         contactType: "sales",
         areaServed: countries_served.map((c) => c.code),
         availableLanguage: ["Spanish", "English"],
       },
+      ...(siteSettingsData.venezuela_contact
+        ? [
+            {
+              "@type": "ContactPoint",
+              name: "Unitec Venezuela",
+              telephone: siteSettingsData.venezuela_contact.phone,
+              email: siteSettingsData.venezuela_contact.email,
+              contactType: "sales",
+              areaServed: "VE",
+              availableLanguage: ["Spanish", "English"],
+            },
+          ]
+        : []),
     ],
     sameAs: Object.values(social || {}).filter(Boolean),
   };

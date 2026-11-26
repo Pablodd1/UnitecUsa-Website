@@ -6,7 +6,15 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Send, MessageCircle, Globe } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "lib/LanguageContext";
-import siteSettings, { getMiamiAddressFormatted, getWhatsAppUrl, getTelUrl, getMailtoUrl } from "lib/siteSettings";
+import siteSettings, {
+    getMiamiAddressFormatted,
+    getWhatsAppUrl,
+    getTelUrl,
+    getMailtoUrl,
+    getVenezuelaTelUrl,
+    getVenezuelaWhatsAppUrl,
+    getVenezuelaMailtoUrl,
+} from "lib/siteSettings";
 
 export default function ContactPage() {
     const { t, language } = useLanguage();
@@ -17,6 +25,10 @@ export default function ContactPage() {
     const whatsappHref = getWhatsAppUrl();
     const telHref = getTelUrl();
     const mailtoHref = getMailtoUrl();
+    const veContact = siteSettings.venezuela_contact;
+    const veTelHref = getVenezuelaTelUrl();
+    const veWhatsappHref = getVenezuelaWhatsAppUrl();
+    const veMailtoHref = getVenezuelaMailtoUrl();
 
     const [formData, setFormData] = useState({
         fullName: "",
@@ -326,18 +338,61 @@ export default function ContactPage() {
                                     </div>
                                 )}
 
-                                {/* Email */}
+                                {/* Email (Unitec Colombia) */}
                                 {siteSettings.public_email && (
                                     <div className="flex items-start gap-4 p-6 bg-gray-50 rounded-xl">
                                         <div className="w-12 h-12 bg-black text-white rounded-lg flex items-center justify-center flex-shrink-0">
                                             <Mail className="w-6 h-6" />
                                         </div>
                                         <div>
-                                            <h3 className="font-bold text-gray-900 mb-1">{t("contact.info.email.title")}</h3>
-                                            <a href={mailtoHref} className="text-gray-600 hover:text-primary transition-colors break-all">
+                                            <h3 className="font-bold text-gray-900 mb-1">
+                                                {isSpanish ? "Correo Electrónico — Unitec Colombia" : "Email — Unitec Colombia"}
+                                            </h3>
+                                            <a href={mailtoHref} className="text-gray-800 hover:text-primary font-semibold transition-colors break-all">
                                                 {siteSettings.public_email}
                                             </a>
                                             <p className="text-sm text-gray-500 mt-1">{t("contact.info.email.note")}</p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Unitec Venezuela */}
+                                {veContact && (
+                                    <div className="flex items-start gap-4 p-6 bg-sky-50/70 border border-sky-100 rounded-xl">
+                                        <div className="w-12 h-12 bg-[#132c3f] text-white rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <Globe className="w-6 h-6" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <h3 className="font-bold text-gray-900">
+                                                {isSpanish ? veContact.label_es : veContact.label_en}
+                                            </h3>
+                                            <div className="text-sm space-y-1.5">
+                                                <p className="text-gray-700">
+                                                    <span className="font-semibold text-gray-900 mr-1.5">
+                                                        {isSpanish ? "Línea:" : "Phone / WhatsApp:"}
+                                                    </span>
+                                                    <a href={veTelHref} className="text-gray-800 hover:text-primary font-semibold transition-colors">
+                                                        {veContact.phone}
+                                                    </a>
+                                                    {" · "}
+                                                    <a
+                                                        href={veWhatsappHref}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="text-[#128C7E] hover:underline font-semibold"
+                                                    >
+                                                        WhatsApp
+                                                    </a>
+                                                </p>
+                                                <p className="text-gray-700 break-all">
+                                                    <span className="font-semibold text-gray-900 mr-1.5">
+                                                        {isSpanish ? "Correo:" : "Email:"}
+                                                    </span>
+                                                    <a href={veMailtoHref} className="text-gray-800 hover:text-primary font-semibold transition-colors">
+                                                        {veContact.email}
+                                                    </a>
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
                                 )}

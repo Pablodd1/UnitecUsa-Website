@@ -5,7 +5,14 @@ import Link from "next/link";
 import { Mail, Phone, MapPin, MessageCircle, Globe } from "lucide-react";
 import { useLanguage } from "lib/LanguageContext";
 import { useBrand } from "lib/BrandContext";
-import siteSettings, { getMiamiAddressFormatted, getWhatsAppUrl, getTelUrl, getMailtoUrl } from "lib/siteSettings";
+import siteSettings, {
+    getMiamiAddressFormatted,
+    getWhatsAppUrl,
+    getTelUrl,
+    getMailtoUrl,
+    getVenezuelaTelUrl,
+    getVenezuelaMailtoUrl,
+} from "lib/siteSettings";
 
 export default function Footer() {
     const { t, getCompanyText, language } = useLanguage();
@@ -17,6 +24,9 @@ export default function Footer() {
     const whatsappHref = getWhatsAppUrl();
     const telHref = getTelUrl();
     const mailtoHref = getMailtoUrl();
+    const veContact = siteSettings.venezuela_contact;
+    const veTelHref = getVenezuelaTelUrl();
+    const veMailtoHref = getVenezuelaMailtoUrl();
 
     const linkGroups = [
         {
@@ -142,10 +152,30 @@ export default function Footer() {
                                         <a href={mailtoHref} className="group flex items-start gap-3 hover:text-white transition-colors">
                                             <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                                             <div className="overflow-hidden">
-                                                <span className="block text-xs text-slate-300">{t("footer.contact.email")}</span>
+                                                <span className="block text-xs text-slate-300">
+                                                    {isSpanish ? "Correo Unitec Colombia" : "Unitec Colombia Email"}
+                                                </span>
                                                 <span className="font-medium text-white break-all">{siteSettings.public_email}</span>
                                             </div>
                                         </a>
+                                    </li>
+                                )}
+                                {veContact && (
+                                    <li>
+                                        <div className="flex items-start gap-3">
+                                            <Globe className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                                            <div className="overflow-hidden space-y-0.5">
+                                                <span className="block text-xs text-slate-300">
+                                                    {isSpanish ? veContact.label_es : veContact.label_en}
+                                                </span>
+                                                <a href={veTelHref} className="block text-xs font-medium text-white hover:text-primary transition-colors">
+                                                    {veContact.phone}
+                                                </a>
+                                                <a href={veMailtoHref} className="block text-xs font-medium text-white hover:text-primary transition-colors break-all">
+                                                    {veContact.email}
+                                                </a>
+                                            </div>
+                                        </div>
                                     </li>
                                 )}
                                 <li>
