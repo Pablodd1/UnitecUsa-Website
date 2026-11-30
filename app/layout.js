@@ -162,6 +162,8 @@ export default async function RootLayout({ children }) {
             `,
           }}
         />
+        {/* Chatbot IAgo (UniTEC Front Desk) */}
+        <Script strategy="lazyOnload" src="https://unitec-front-desk.vercel.app/unitec-chatbot.js" />
         {/* Google Analytics */}
         {GA_ID && (
           <>
